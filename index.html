@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My OTP Portal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial; background: #0a0a2e; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: #1a1a4e; padding: 40px; border-radius: 15px; width: 400px; text-align: center; }
+        h1 { color: #00ff88; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: none; border-radius: 8px; font-size: 16px; }
+        button { width: 100%; padding: 12px; background: #00ff88; color: #000; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; }
+        button:hover { background: #00cc66; }
+        #result { margin-top: 20px; padding: 15px; background: #0d0d3d; border-radius: 8px; display: none; }
+        .free-badge { background: #ff4444; color: white; padding: 5px 15px; border-radius: 20px; display: inline-block; margin-bottom: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="free-badge">⚡ FREE - NO PAYMENT ⚡</div>
+        <h1>🔷 SSO GARENA OTP</h1>
+        <p>Double Unsubscribe / Registration Both Work</p>
+        <input type="email" id="email" placeholder="Enter email (e.g. example@gmail.com)" value="gyyg4863@gmail.com">
+        <button onclick="sendOTP()">SEND OTP →</button>
+        <div id="result"></div>
+    </div>
+    <script>
+        async function sendOTP() {
+            const email = document.getElementById('email').value;
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '⏳ Sending OTP...';
+            
+            try {
+                const res = await fetch(`/api/otp?email=${encodeURIComponent(email)}`);
+                const data = await res.json();
+                
+                let html = `<h3>✅ OTP Sent!</h3>`;
+                html += `<p>Email: <strong>${data.email}</strong></p>`;
+                html += `<p>Status: <strong style="color:#00ff88">Email NOT changed</strong></p>`;
+                html += `<hr style="margin:10px 0">`;
+                
+                data.results.forEach(r => {
+                    html += `<p style="font-size:12px; text-align:left">
+                        <b>${r.endpoint}:</b> ${r.status || r.error}
+                    </p>`;
+                });
+                
+                html += `<hr style="margin:10px 0"><p style="color:#ffcc00">📩 Check Gmail Inbox + Spam + Promotions</p>`;
+                resultDiv.innerHTML = html;
+            } catch(e) {
+                resultDiv.innerHTML = `<p style="color:red">❌ Error: ${e.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
